@@ -1,0 +1,43 @@
+name: Update UniFi lists
+
+on:
+  schedule:
+    - cron: "17 9 * * *"  # daily, 09:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [convert.py, .github/workflows/update-lists.yml]
+
+permissions:
+  contents: write
+
+concurrency: update-lists
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: hagezi/dns-blocklists
+          path: upstream
+          sparse-checkout: wildcard
+      - run: python3 convert.py
+      - name: Publish to the "lists" branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out
+          git init -q -b lists
+          git add .
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 "$url" lists 2>/dev/null &&
+             [ "$(git write-tree)" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "No list changes, nothing to publish"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Update lists $(date -u +%F)"
+          git push -f "$url" lists
