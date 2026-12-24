@@ -1,6 +1,6 @@
 # HaGeZi blocklists for UniFi
 
-[HaGeZi’s DNS blocklists](https://github.com/hagezi/dns-blocklists), converted for UniFi Network Lists and rebuilt daily.
+[HaGeZi’s DNS blocklists](https://github.com/hagezi/dns-blocklists), converted for UniFi Network Lists and checked daily.
 
 **[Browse the lists →](../../tree/lists)**
 
@@ -37,7 +37,7 @@ Pick only one general tier (`light`, `multi`, `pro`, `pro.plus` or `ultimate`, i
 
 ## How it works
 
-A GitHub Actions workflow checks out HaGeZi’s `wildcard/*-onlydomains.txt` files, strips comments and invalid entries, removes duplicates, splits large lists and force-pushes the result to the `lists` branch. That branch keeps no history.
+A GitHub Actions workflow checks out HaGeZi’s `wildcard/*-onlydomains.txt` files, strips comments and invalid entries, removes duplicates, splits large lists and, only if something changed, force-pushes the result to the `lists` branch. That branch keeps no history.
 
 ## Run your own
 
@@ -54,4 +54,3 @@ All blocklist data comes from [HaGeZi](https://github.com/hagezi/dns-blocklists)
 Report false positives to HaGeZi. Report conversion problems here.
 
 This project is not affiliated with HaGeZi or Ubiquiti. It comes with no warranty.
-# hagezi-unifi-lists
